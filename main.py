@@ -49,16 +49,18 @@ def solve(data):
         fb = 1 << target
         va = fa
         vb = fb
+        na = nb = 1  # frontier sizes, cached to pick the smaller side
         da = db = 0
         ans = -1
         while fa and fb:
-            if fa.bit_count() <= fb.bit_count():
+            if na <= nb:
                 da += 1
                 fa = ((fa << 1) | (fa >> 1) | (fa << w) | (fa >> w)) & open_bits & ~va
                 if fa & vb:
                     ans = da + db
                     break
                 va |= fa
+                na = fa.bit_count()
             else:
                 db += 1
                 fb = ((fb << 1) | (fb >> 1) | (fb << w) | (fb >> w)) & open_bits & ~vb
@@ -66,6 +68,7 @@ def solve(data):
                     ans = da + db
                     break
                 vb |= fb
+                nb = fb.bit_count()
         out.append(str(ans))
     return "\n".join(out) + "\n"
 
